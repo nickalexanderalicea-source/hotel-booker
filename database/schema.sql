@@ -144,7 +144,7 @@ CREATE TABLE payments (
     card_last_four  CHAR(4) NOT NULL
                     CHECK (card_last_four GLOB '[0-9][0-9][0-9][0-9]'),
     payment_method  VARCHAR(50) NOT NULL,
-    payment_amount  DECIMAL(10,2) NOT NULL CHECK (payment_amount > 0),
+    payment_amount  DECIMAL(10,2) NOT NULL CHECK (payment_amount >= 0),
     payment_status  VARCHAR(20) NOT NULL DEFAULT 'approved'
                     CHECK (payment_status IN ('pending', 'approved', 'declined')),
     payment_date    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -227,3 +227,5 @@ WHEN NEW.user_id <> OLD.user_id OR NEW.hotel_id <> OLD.hotel_id
 BEGIN
     SELECT RAISE(ABORT, 'A review cannot change its user or hotel.');
 END;
+
+
